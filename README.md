@@ -8,7 +8,15 @@
 
 > ⭐ **Like this project? Give it a Star! / 如果這個專案對你有幫助，歡迎給予 Star 支持技術分享。**
 
-[**Download / 下載**](https://github.com/hom-line/GomokuVision/releases/tag/GomokuVision) · [**Quick Start / 快速開始**](#-quick-start--快速開始) · [**Web Replay / 網頁重播**](#-web-replay--網頁棋譜重播) · [**Benchmarks / 測試結果**](#-verified-benchmarks--實測結果) · [**License / 授權**](#-license--授權)
+[**Download Windows x64 Portable EXE / 下載免安裝版**](https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/GomokuVision.exe) · [SHA-256](https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/SHA256.txt) · [Release v0.4.0](https://github.com/hom-line/GomokuVision/releases/tag/v0.4.0) · [**Web Replay / 線上重播**](https://hom-line.github.io/GomokuVision/) · [Source setup / 原始碼建置](#-quick-start--快速開始)
+
+**Try in three steps / 三步體驗**
+1. Download the Windows x64 executable (about 245 MB); no installation or separate Python, MATLAB or .NET SDK is required for the bundled C# engine. / 下載約 245 MB 的單檔 EXE，內建 C# 引擎無須另外安裝上述環境。
+2. Compare `Get-FileHash -LiteralPath .\GomokuVision.exe -Algorithm SHA256` with the matching release checksum. The EXE is not code-signed; a matching hash verifies integrity, not publisher identity. / 核對正式版雜湊；未經程式碼簽章，不應忽略系統安全提示。
+3. Open the app, select the bundled synthetic video if needed, then Analyze & Predict. / 開啟程式、選擇內建合成影片，再執行辨識與預測。
+
+[Usage FAQ / 使用問答](docs/USER_GUIDE.md) · [Discussions / 交流](https://github.com/hom-line/GomokuVision/discussions) · [Report a reproducible bug / 回報問題](https://github.com/hom-line/GomokuVision/issues/new/choose)
+
 
 ![Synthetic Gomoku board with highlighted stones / 自製五子棋棋盤與綠色標記](docs/V036_Green_Box_Final_Frame.png)
 
@@ -90,7 +98,7 @@ Choose the recognition engine, ROI strategy and display mode in WPF, or run 1×/
 
 ## 🌐 Web Replay / 網頁棋譜重播
 
-Open [`index.html`](index.html) directly in a browser, or host the repository using GitHub Pages **after Pages is enabled**. / 可直接使用瀏覽器開啟 [`index.html`](index.html)；若啟用 GitHub Pages，也能作為公開展示頁。
+Visit the [GitHub Pages replay](https://hom-line.github.io/GomokuVision/) or open [`index.html`](index.html) locally. / 可開啟線上展示或本機網頁。
 
 - Synchronized MP4 + board + 41-move timeline / 影片、棋盤、41 手紀錄同步
 - Previous / Next / Seek / 上一步、下一步與進度拖曳
