@@ -11,7 +11,7 @@ try {
     & python (Join-Path $root 'python/tools/restore_demo_videos.py') --verify
     if ($LASTEXITCODE -ne 0) { throw 'Demo verification failed.' }
     & dotnet --version
-    & dotnet restore $project -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true
+    & dotnet restore $project -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true -p:PortableBuild=true
     if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
     $notices = Join-Path $work 'notices'
     New-Item -ItemType Directory -Path $notices | Out-Null
