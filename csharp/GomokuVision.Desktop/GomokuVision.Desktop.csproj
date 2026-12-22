@@ -33,4 +33,7 @@
   <PropertyGroup Condition="'$(PortableBuild)' == 'true'">
     <StartupObject>GomokuVision.Desktop.PortableEntry</StartupObject>
   </PropertyGroup>
+  <ItemGroup Condition="'$(PortableBuild)' != 'true'">
+    <Compile Remove="PortableEntry.cs" />
+  </ItemGroup>
 </Project>
