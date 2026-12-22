@@ -30,4 +30,7 @@
   <ItemGroup Condition="'$(PortableBuild)' == 'true' And '$(PortableNoticesDir)' != ''">
     <EmbeddedResource Include="$(PortableNoticesDir)/**/*" LogicalName="Portable/notices/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(PortableBuild)' == 'true'">
+    <StartupObject>GomokuVision.Desktop.PortableEntry</StartupObject>
+  </PropertyGroup>
 </Project>

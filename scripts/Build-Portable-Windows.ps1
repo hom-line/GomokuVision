@@ -10,6 +10,7 @@ New-Item -ItemType Directory -Path $work | Out-Null
 try {
     & python (Join-Path $root 'python/tools/restore_demo_videos.py') --verify
     if ($LASTEXITCODE -ne 0) { throw 'Demo verification failed.' }
+    & dotnet --version
     & dotnet restore $project -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true
     if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
     $notices = Join-Path $work 'notices'
@@ -47,7 +48,7 @@ try {
     try {
         $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
         $proc = Start-Process -FilePath (Join-Path $testDir 'GomokuVision.exe') -ArgumentList ('--portable-self-test "' + $report + '"') -WorkingDirectory $testDir -PassThru
-        if (-not $proc.WaitForExit(180000)) { $proc.Kill(); throw 'Portable self-test timed out.' }
+        if (-not $proc.WaitForExit(180000)) { if(Test-Path $report){Get-Content $report}; $proc.Kill(); throw 'Portable self-test timed out.' }
         if ($proc.ExitCode -ne 0) { if(Test-Path $report){Get-Content $report}; throw ('Portable test exit ' + $proc.ExitCode) }
     } finally { $env:PATH = $oldPath }
     $json = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
