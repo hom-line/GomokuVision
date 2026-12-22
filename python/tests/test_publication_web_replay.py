@@ -13,7 +13,26 @@ def test_web_replay_has_one_video_board_timeline_and_no_third_party_js():
     assert 'id="board"' in html and 'id="move-list"' in html
     assert 'id="speed"' in html and 'id="timeline"' in html
     assert 'demo/full_game/full_game_961_web.mp4' in html
-    assert 'https://' not in html and '<script src="http' not in html
+    # Explicit user-clicked links and a social preview URL are not runtime
+    # dependencies. Strip only these exact attributes; all other remote URLs
+    # are still rejected, including third-party scripts, CSS, images or video.
+    allowed = (
+        'href="https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/GomokuVision.exe"',
+        'href="https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/SHA256.txt"',
+        'href="https://github.com/hom-line/GomokuVision/discussions"',
+        'content="https://hom-line.github.io/GomokuVision/docs/V036_Green_Box_Final_Frame.png"',
+    )
+    for attribute in allowed:
+        assert html.count(attribute) == 1
+    remaining = html
+    for attribute in allowed:
+        remaining = remaining.replace(attribute, '')
+    assert 'https://' not in remaining and 'http://' not in remaining
+    assert not re.search(r"""(?:src|href)\s*=\s*['"]\s*//""", remaining, re.I)
+    assert re.findall(r'<script\s+defer\s+src="([^"]+)"', html) == [
+        'web/data.js', 'web/benchmarks.js', 'web/app.js'
+    ]
+    assert len(re.findall(r'<script\b', html, re.I)) == 3
     assert 'video.currentTime' in js and 'moveCount(frame)' in js
     assert 'video.playbackRate=2' in js
     assert "['timeupdate','seeked','loadedmetadata','ended']" in js
