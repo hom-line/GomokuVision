@@ -35,6 +35,23 @@ public partial class App : Application
             WriteCrashLog("TaskScheduler", args.Exception);
             args.SetObserved();
         };
+        if (e.Args.Length == 2 && e.Args[0] == "--portable-self-test")
+        {
+            StartupUri = null;
+            try
+            {
+                PortableAssets.Initialize();
+                PortableSelfTest.Run(e.Args[1]);
+                Shutdown(0);
+            }
+            catch (Exception ex)
+            {
+                WriteCrashLog("PortableSelfTest", ex);
+                try { File.WriteAllText(e.Args[1], ex.ToString()); } catch { }
+                Shutdown(1);
+            }
+            return;
+        }
         try { PortableAssets.Initialize(); base.OnStartup(e); }
         catch (Exception ex)
         {
