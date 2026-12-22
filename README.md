@@ -37,14 +37,21 @@ GomokuVision 起源於 **2025 年大學課程期末作業**「即時五子棋棋
 
 ## 📥 Download / 下載專案
 
+### Windows x64 Portable / Windows 免安裝版
+
+- [**GomokuVision.exe — v0.4.0 Portable**](https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/GomokuVision.exe) — Standalone C# / OpenCvSharp desktop app, including the synthetic demo. / 單檔免安裝桌面程式，內建合成棋局；Python、MATLAB 與跨引擎測試仍需原始碼環境。
+- [**SHA256.txt**](https://github.com/hom-line/GomokuVision/releases/download/v0.4.0/SHA256.txt) — Verify the executable before running. / 執行前核對 SHA-256。
+
+### Original source release / 既有原始碼正式版
+
 **[GomokuVision — GitHub Release](https://github.com/hom-line/GomokuVision/releases/tag/GomokuVision)**
 
 - [**GomokuVision_v0.3.9_Source.zip**](https://github.com/hom-line/GomokuVision/releases/download/GomokuVision/GomokuVision_v0.3.9_Source.zip) — Full source package / 完整原始碼與自製展示素材。
 - [**SHA256_GomokuVision_v0.3.9.txt**](https://github.com/hom-line/GomokuVision/releases/download/GomokuVision/SHA256_GomokuVision_v0.3.9.txt) — Download integrity check / 下載完整性校驗。
 
-The repository is named **GomokuVision**; `v0.3.9` identifies the initial source-release version. This is a **source-code distribution**, not a prebuilt standalone Windows EXE.
+The repository is named **GomokuVision**; `v0.3.9` identifies the initial source-release version. The v0.3.9 release remains a **source-code distribution**, not a prebuilt standalone Windows EXE.
 
-專案名稱維持 **GomokuVision**；`v0.3.9` 僅是首次發布版號。本次提供的是**原始碼版本**，不是免安裝的 Windows EXE。
+專案名稱維持 **GomokuVision**；`v0.3.9` 僅是首次發布版號。v0.3.9 為**原始碼版本**，不包含免安裝的 Windows EXE。
 
 ## 🚀 Quick Start / 快速開始
 

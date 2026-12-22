@@ -1,0 +1,31 @@
+name: GomokuVision Portable candidate
+on:
+  pull_request:
+    paths:
+      - 'csharp/**'
+      - 'scripts/Build-Portable-Windows.ps1'
+      - '.github/workflows/portable.yml'
+  push:
+    branches: ['maintenance/v1-08-portable-exe']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: pwsh
+        run: .\scripts\Build-Portable-Windows.ps1 -OutputDirectory "${{ runner.temp }}\GomokuVision-portable"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GomokuVision-v0.4.0-portable-candidate-win-x64
+          path: ${{ runner.temp }}/GomokuVision-portable/
+          if-no-files-found: error
+          retention-days: 30

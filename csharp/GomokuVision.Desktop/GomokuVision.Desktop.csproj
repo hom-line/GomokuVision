@@ -27,4 +27,13 @@
     <EmbeddedResource Include="../../LICENSE" LogicalName="Portable/LICENSE" />
     <EmbeddedResource Include="../../THIRD_PARTY_NOTICES.md" LogicalName="Portable/THIRD_PARTY_NOTICES.md" />
   </ItemGroup>
+  <ItemGroup Condition="'$(PortableBuild)' == 'true' And '$(PortableNoticesDir)' != ''">
+    <EmbeddedResource Include="$(PortableNoticesDir)/**/*" LogicalName="Portable/notices/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(PortableBuild)' == 'true'">
+    <StartupObject>GomokuVision.Desktop.PortableEntry</StartupObject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PortableBuild)' != 'true'">
+    <Compile Remove="PortableEntry.cs" />
+  </ItemGroup>
 </Project>
