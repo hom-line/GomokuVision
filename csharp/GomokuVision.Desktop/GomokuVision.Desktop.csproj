@@ -11,4 +11,20 @@
   <ItemGroup>
     <ProjectReference Include="..\GomokuVision\GomokuVision.csproj" />
   </ItemGroup>
+  <ItemGroup Condition="'$(PortableBuild)' == 'true'">
+    <EmbeddedResource Include="../../demo/demo.mp4" LogicalName="Portable/demo/demo.mp4" />
+    <EmbeddedResource Include="../../demo/black.png" LogicalName="Portable/demo/black.png" />
+    <EmbeddedResource Include="../../demo/white.png" LogicalName="Portable/demo/white.png" />
+    <EmbeddedResource Include="../../demo/checkerboard_points.csv" LogicalName="Portable/demo/checkerboard_points.csv" />
+    <EmbeddedResource Include="../../demo/full_game/full_game_961.mp4" LogicalName="Portable/demo/full_game/full_game_961.mp4" />
+    <EmbeddedResource Include="../../demo/full_game/checkerboard_points.csv" LogicalName="Portable/demo/full_game/checkerboard_points.csv" />
+    <EmbeddedResource Include="../../demo/full_game/black.png" LogicalName="Portable/demo/full_game/black.png" />
+    <EmbeddedResource Include="../../demo/full_game/white.png" LogicalName="Portable/demo/full_game/white.png" />
+    <EmbeddedResource Include="../../demo/full_game/manifest.json" LogicalName="Portable/demo/full_game/manifest.json" />
+    <EmbeddedResource Include="../../results/full_game_demo/moves.csv" LogicalName="Portable/results/full_game_demo/moves.csv" />
+    <EmbeddedResource Include="../../results/full_game_demo/summary.json" LogicalName="Portable/results/full_game_demo/summary.json" />
+    <EmbeddedResource Include="../../results/full_game_demo/board_final.png" LogicalName="Portable/results/full_game_demo/board_final.png" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="Portable/LICENSE" />
+    <EmbeddedResource Include="../../THIRD_PARTY_NOTICES.md" LogicalName="Portable/THIRD_PARTY_NOTICES.md" />
+  </ItemGroup>
 </Project>
