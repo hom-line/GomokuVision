@@ -33,7 +33,7 @@ try {
         }
     }
     $pub = Join-Path $work 'publish'
-    & dotnet publish $project -c Release -r win-x64 --self-contained true --no-restore -o $pub -p:PortableBuild=true "-p:PortableNoticesDir=$notices" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false -p:Version=0.4.0-preview
+    & dotnet publish $project -c Release -r win-x64 --self-contained true --no-restore -o $pub -p:PortableBuild=true "-p:PortableNoticesDir=$notices" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false -p:Version=0.4.0
     if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
     $files = @(Get-ChildItem $pub -Recurse -File)
     if ($files.Count -ne 1 -or $files[0].Name -ne 'GomokuVision.Desktop.exe') { throw ('Expected single EXE; found: ' + ($files.Name -join ', ')) }
