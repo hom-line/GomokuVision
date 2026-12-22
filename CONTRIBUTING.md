@@ -35,3 +35,7 @@ python -m pytest -q python/tests
 Do not upload the unreviewed 2025 historical MATLAB coursework, original third-party videos, personal files, credentials, or licensed MATLAB binaries. Synthetic 36/36 PASS is not a general real-world accuracy estimate.
 
 請勿上傳 2025 年歷史課程原始檔、第三方影片、個資、憑證或 MATLAB 專有執行檔。合成測試 36/36 PASS 不代表真實環境辨識準確率。
+
+## Where to contribute / 交流入口
+
+Ask usage questions in [Discussions](https://github.com/hom-line/GomokuVision/discussions); report reproducible defects through [Issues](https://github.com/hom-line/GomokuVision/issues/new/choose). Real contributions include synthetic fixtures, localized docs, reproducible regressions, accessibility and usability fixes. Discuss scope before large changes; credit actual authors only. / 歡迎可驗證的測試、文件、無障礙及實際功能改進，較大修改先討論範圍。

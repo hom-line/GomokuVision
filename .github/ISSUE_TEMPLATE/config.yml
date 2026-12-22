@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions & feedback / 使用問答
+    url: https://github.com/hom-line/GomokuVision/discussions
+    about: Ask questions and share reproducible experiences / 提問或分享實際使用心得
