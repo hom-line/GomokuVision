@@ -1,0 +1,80 @@
+name: One-time GomokuVision v0.4.0 publication
+on:
+  push:
+    branches: ['maintenance/v1-1-publish-v0.4.0']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gomokuvision-v0.4.0-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'hom-line/GomokuVision'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET: '78e793bd8b15f96bd0d0dd338e973dcd769242d7'
+      TREE: 'a07c809ac01a9b779102a508d9e91299d8ca43bd'
+      SOURCE_SHA: 'b47888d5bd1166cefd768cd7e3511d49cbce2d56'
+      RUN: '50993513517'
+      ARTIFACT: '17519976112'
+      ARTIFACT_DIGEST: 'sha256:5a8489f84f57294d8ccfb68d0e8461f64075cd0a71b22bd7794b36031e0b0030'
+      EXE_SHA: 'cff86a1f53d338691c0fb737c8f6fb47b4dfac2c73b898ed72fee0cfd1e3876f'
+      TAG: 'v0.4.0'
+    steps:
+      - name: Verify immutable source, tested artifact, and old release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$TARGET"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$TARGET" --jq .tree.sha)" = "$TREE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$SOURCE_SHA" --jq .tree.sha)" = "$TREE"
+          for run in "$RUN" 50993513706; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"'
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT" | jq -e --arg digest "$ARTIFACT_DIGEST" --arg sha "$SOURCE_SHA" '.expired == false and .digest == $digest and .workflow_run.head_sha == $sha'
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/GomokuVision" | jq -e '.id == 438324564 and (.assets | length == 2) and any(.assets[]; .id == 724366410 and .digest == "sha256:5cd4b120391ee419b67febd72152e1cb728d2bfec0843ec941dadffb9d74a5b7") and any(.assets[]; .id == 724366411 and .digest == "sha256:83b7d343ac241e5c471dcb281605c8846af289c562d3cb0336a545a4ffdab436")'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/GomokuVision" --jq .object.sha)" = "92ae3230e7b160d8ec7b31c751e6eec685d45bc7"
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" | jq -e 'length == 0'
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -e --arg tag "$TAG" '[.[] | select(.tag_name == $tag)] | length == 0'
+      - name: Download verified EXE and confirm checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/portable"
+          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name GomokuVision-v0.4.0-portable-candidate-win-x64 --dir "$dir"
+          cd "$dir"
+          test "$(sha256sum GomokuVision.exe | cut -d' ' -f1)" = "$EXE_SHA"
+          sha256sum --check SHA256.txt
+          jq -e '.status == "PASS" and .wpf_initialized == true and .embedded_sha256 == true and .moves == 41 and .frames_read == 961 and .frames_analyzed == 161 and .winner == "Black"' portable-selftest.json
+      - name: Create new release draft, verify uploaded assets and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/portable"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## GomokuVision V0.4.0 Portable — Windows x64
+
+          Download **GomokuVision.exe** and double-click to start. The self-contained C# / OpenCvSharp desktop application embeds the .NET runtime and synthetic sample game; no separately installed .NET SDK, Python or MATLAB is required for the built-in engine.
+
+          - 961-frame self-authored synthetic video, 41-move reference match, Black wins; 161 analyzed frames.
+          - English and Traditional Chinese interface. Python, MATLAB and multi-engine benchmark remain features of the separate source/developer distribution.
+          - SHA256.txt and portable-selftest.json provide integrity and automated test evidence.
+          - The owner manually verified the preceding portable candidate; this rebuild changes release version metadata and README only, with the same functional source and passing CI. The final binary has not received separate manual clean-VM testing or an Authenticode signature. Use the SHA-256 check before execution.
+          - Build source commit: b47888d5bd1166cefd768cd7e3511d49cbce2d56; the release tag targets the tree-identical merged main commit 78e793bd8b15f96bd0d0dd338e973dcd769242d7.
+          - Existing v0.3.9 source release and tag are preserved unchanged.
+
+          下載 GomokuVision.exe 即可使用內建 C# 辨識引擎；舊版原始碼及研究用三引擎架構保留。此版本尚未進行正式程式碼簽章及全新 VM 人工驗收。
+          NOTES
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --draft --title "GomokuVision V0.4.0 Portable" --notes-file "$RUNNER_TEMP/notes.md" GomokuVision.exe SHA256.txt portable-selftest.json
+          rid="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$TAG\") | .id")"
+          test -n "$rid"
+          exe_digest="sha256:$EXE_SHA"
+          checksum_digest="sha256:$(sha256sum SHA256.txt | cut -d' ' -f1)"
+          evidence_digest="sha256:$(sha256sum portable-selftest.json | cut -d' ' -f1)"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" | jq -e --arg tag "$TAG" --arg target "$TARGET" --arg exe "$exe_digest" --arg checksum "$checksum_digest" --arg evidence "$evidence_digest" '.draft == true and .tag_name == $tag and .target_commitish == $target and (.assets | length == 3) and any(.assets[]; .name == "GomokuVision.exe" and .digest == $exe) and any(.assets[]; .name == "SHA256.txt" and .digest == $checksum) and any(.assets[]; .name == "portable-selftest.json" and .digest == $evidence)'
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" | jq -e --arg exe "$exe_digest" '.draft == false and .prerelease == false and any(.assets[]; .name == "GomokuVision.exe" and .digest == $exe)'
+          echo "PUBLISHED $TAG EXE_SHA256=$EXE_SHA"
