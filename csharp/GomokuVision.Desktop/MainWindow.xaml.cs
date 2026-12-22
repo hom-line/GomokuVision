@@ -116,6 +116,14 @@ public partial class MainWindow : Window
         OutputPath.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                                        "GomokuVision", "run-"+DateTime.Now.ToString("yyyyMMdd-HHmmss"));
         ApplyLanguage();
+        if (PortableAssets.Active)
+        {
+            EngineBox.SelectedIndex = 0;
+            EngineBox.IsEnabled = false;
+            QuickGateButton.IsEnabled = false;
+            AllResultsButton.IsEnabled = false;
+            EngineBox.ToolTip = "Portable: C# engine included. Python/MATLAB and source gates require the source distribution.";
+        }
         // Start with the verified synthetic 41-move timeline; NOT third-party footage.
         if (root is not null)
         {
@@ -148,6 +156,7 @@ public partial class MainWindow : Window
 
     private static string? FindProjectRoot()
     {
+        if (PortableAssets.Active) return PortableAssets.Root;
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         for (int i=0;dir is not null && i<9;i++,dir=dir.Parent)
             if (File.Exists(Path.Combine(dir.FullName,"demo","demo.mp4")))
@@ -378,8 +387,8 @@ public partial class MainWindow : Window
             _cts.Dispose();
             _cts=null;
             RunButton.IsEnabled=true;
-            QuickGateButton.IsEnabled=true;
-            AllResultsButton.IsEnabled=true;
+            QuickGateButton.IsEnabled=!PortableAssets.Active;
+            AllResultsButton.IsEnabled=!PortableAssets.Active;
             LoadVideoButton.IsEnabled=true;
             CancelButton.IsEnabled=false;
             CalibrateButton.IsEnabled=true;
@@ -488,7 +497,7 @@ public partial class MainWindow : Window
         finally
         {
             _benchmarkRunning=false; _benchmarkCancelFlag=null;
-            AllResultsButton.IsEnabled=true; QuickGateButton.IsEnabled=true;
+            AllResultsButton.IsEnabled=!PortableAssets.Active; QuickGateButton.IsEnabled=!PortableAssets.Active;
             RunButton.IsEnabled=true; CancelButton.IsEnabled=false;
         }
     }
@@ -558,8 +567,8 @@ public partial class MainWindow : Window
         finally
         {
             _gateRunning=false;
-            QuickGateButton.IsEnabled=true;
-            AllResultsButton.IsEnabled=true;
+            QuickGateButton.IsEnabled=!PortableAssets.Active;
+            AllResultsButton.IsEnabled=!PortableAssets.Active;
             RunButton.IsEnabled=true;
             Progress.IsIndeterminate=false;
         }

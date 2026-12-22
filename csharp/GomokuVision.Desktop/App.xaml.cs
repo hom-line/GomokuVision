@@ -35,7 +35,7 @@ public partial class App : Application
             WriteCrashLog("TaskScheduler", args.Exception);
             args.SetObserved();
         };
-        try { base.OnStartup(e); }
+        try { PortableAssets.Initialize(); base.OnStartup(e); }
         catch (Exception ex)
         {
             WriteCrashLog("Startup", ex);
@@ -43,6 +43,12 @@ public partial class App : Application
                             "GomokuVision Startup Error", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        PortableAssets.Cleanup();
+        base.OnExit(e);
     }
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
